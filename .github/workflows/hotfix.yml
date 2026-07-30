@@ -1,0 +1,18 @@
+name: Pipeline gitflow - Hotfix
+
+on:
+  push:
+    branches:
+      - 'hotfix**'
+
+jobs:
+  Pipeline:
+    uses: b3sa/b3-reusable-workflows/.github/workflows/workflow-python-azr-aks-hotfix.yml@main
+    secrets: inherit
+    with:
+      app-fullname: Denied-Process-Automation
+      version-python: 313
+      package-manager: pip
+      environment: uat
+      deploy-gateway: true
+      is-api: true

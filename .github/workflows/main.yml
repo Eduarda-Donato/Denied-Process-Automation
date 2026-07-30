@@ -1,0 +1,20 @@
+name: Pipeline gitflow - Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  Pipeline:
+    uses: b3sa/b3-reusable-workflows/.github/workflows/workflow-python-azr-aks-main.yml@main
+    secrets: inherit
+    with:
+      app-fullname: Denied-Process-Automation
+      version-python: 313
+      package-manager: pip
+      snapshot-environment: qaa
+      release-environment: uat
+      is-api: true
+      deploy-gateway: true
+      branch_model: gitflow
