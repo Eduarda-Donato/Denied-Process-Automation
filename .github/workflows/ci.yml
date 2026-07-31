@@ -1,0 +1,17 @@
+name: Pipeline gitflow - CI
+
+on:
+  push:
+    branches:
+      - 'feat/**'
+      - 'feature**'
+
+jobs:
+  Pipeline:
+    uses: b3sa/b3-reusable-workflows/.github/workflows/workflow-python-azr-aks-ci.yml@main
+    secrets: inherit
+    with:
+      app-fullname: Denied-Process-Automation
+      version-python: 313
+      package-manager: pip
+      is-api: true
